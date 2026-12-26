@@ -26,8 +26,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Общий фон */
-
 .screen {
     width: 100%;
     min-height: 100vh;
@@ -48,7 +46,7 @@ body {
     border-radius: 50%;
     background: radial-gradient(
         circle,
-        rgba(255,255,255,0.09),
+        rgba(255,255,255,.09),
         transparent 70%
     );
     filter: blur(60px);
@@ -56,7 +54,20 @@ body {
     animation: glow 6s ease-in-out infinite alternate;
 }
 
-/* ЭКРАН 1 — SOON */
+@keyframes glow {
+    from {
+        transform: scale(.85);
+        opacity: .5;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* =================================
+   SCREEN 1 — SOON
+================================= */
 
 #intro {
     z-index: 2;
@@ -67,8 +78,8 @@ body {
     z-index: 3;
     font-size: clamp(90px, 23vw, 320px);
     font-weight: 900;
-    letter-spacing: -0.095em;
-    padding-right: 0.095em;
+    letter-spacing: -.095em;
+    padding-right: .095em;
 
     background: linear-gradient(
         180deg,
@@ -81,13 +92,9 @@ body {
     background-clip: text;
     color: transparent;
 
-    filter: drop-shadow(0 0 35px rgba(255,255,255,0.12));
+    filter: drop-shadow(0 0 35px rgba(255,255,255,.12));
 
     animation: titleAppear 1.5s ease both;
-}
-
-#mainTitle.departing {
-    animation: flyAway 2.5s cubic-bezier(.22,.75,.25,1) forwards;
 }
 
 @keyframes titleAppear {
@@ -101,9 +108,13 @@ body {
     }
 }
 
+#mainTitle.departing {
+    animation: flyAway 2.5s cubic-bezier(.22,.75,.25,1) forwards;
+}
+
 @keyframes flyAway {
     0% {
-        transform: translateY(0) rotate(0deg) scale(1);
+        transform: translateY(0) rotate(0) scale(1);
         opacity: 1;
     }
     30% {
@@ -120,11 +131,13 @@ body {
     }
 }
 
-/* ЭКРАН 2 — ВВОД КОДА */
+/* =================================
+   SCREEN 2 — ACCESS CODE
+================================= */
 
 #access {
     flex-direction: column;
-    gap: 30px;
+    gap: 27px;
 }
 
 .access-label {
@@ -135,7 +148,7 @@ body {
     letter-spacing: 6px;
     text-transform: uppercase;
     opacity: 0;
-    animation: fadeIn 1.5s 0.4s forwards;
+    animation: fadeIn 1.5s .4s forwards;
 }
 
 .input-wrap {
@@ -157,14 +170,12 @@ body {
 
     padding: 17px 5px;
     color: #fff;
-
     font-size: 24px;
     font-family: inherit;
-    font-weight: 400;
     letter-spacing: 9px;
     text-align: center;
+    caret-color: white;
 
-    caret-color: #fff;
     transition: border-color .4s, box-shadow .4s;
 }
 
@@ -177,6 +188,50 @@ body {
 #codeInput:focus {
     border-color: #ddd;
     box-shadow: 0 8px 25px -15px rgba(255,255,255,.5);
+}
+
+/* CONTINUE BUTTON */
+
+#continueBtn {
+    width: 100%;
+    margin-top: 30px;
+    padding: 16px 20px;
+
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 3px;
+
+    background: rgba(255,255,255,.035);
+    color: #ddd;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+
+    cursor: pointer;
+
+    transition:
+        background .4s,
+        border-color .4s,
+        color .4s,
+        transform .3s,
+        box-shadow .4s;
+}
+
+#continueBtn:hover {
+    background: rgba(255,255,255,.11);
+    border-color: rgba(255,255,255,.65);
+    color: #fff;
+    box-shadow: 0 0 25px rgba(255,255,255,.08);
+    transform: translateY(-2px);
+}
+
+#continueBtn:active {
+    transform: scale(.97);
+}
+
+#continueBtn:disabled {
+    opacity: .5;
+    cursor: default;
 }
 
 #message {
@@ -195,41 +250,202 @@ body {
     opacity: 1;
 }
 
-#message.error {
-    color: #a87878;
+/* =================================
+   WRONG CODE — RED SCREEN
+================================= */
+
+#redOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #850000;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
-/* Ошибка */
-
-.input-wrap.shake {
-    animation: shake .45s ease;
+#redOverlay.active {
+    visibility: visible;
+    animation: redAttack 2.5s ease forwards;
 }
 
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-9px); }
-    40% { transform: translateX(9px); }
-    60% { transform: translateX(-6px); }
-    80% { transform: translateX(6px); }
+#redOverlay::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(255,255,255,.055) 4px,
+        transparent 5px
+    );
+    animation: interference .12s infinite;
 }
 
-/* ЭКРАН 3 — ДОСТУП */
+#redOverlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle,
+        transparent 10%,
+        rgba(0,0,0,.4) 100%
+    );
+}
+
+@keyframes redAttack {
+    0% { opacity: 0; }
+    20% { opacity: .25; }
+    45% { opacity: .65; }
+    75% { opacity: .92; }
+    100% { opacity: 1; }
+}
+
+@keyframes interference {
+    0% { transform: translateY(-3%); }
+    50% { transform: translateY(3%); }
+    100% { transform: translateY(-3%); }
+}
+
+/* =================================
+   SCREEN 3 — SECRET PANEL
+================================= */
 
 #success {
     flex-direction: column;
-    gap: 20px;
+    gap: 55px;
+    padding: 60px 24px;
     opacity: 0;
-    transition: opacity 1.5s ease;
+    visibility: hidden;
+    transition: opacity 1.4s ease, visibility 1.4s;
 }
 
 #success.active {
     opacity: 1;
+    visibility: visible;
 }
+
+.panel-grid {
+    position: relative;
+    z-index: 2;
+    width: min(560px, 100%);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.panel-card {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 150px;
+    padding: 25px;
+
+    text-decoration: none;
+    color: #e8e8e8;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 4px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.075),
+        rgba(255,255,255,.015)
+    );
+
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+
+    transition:
+        background .45s,
+        border-color .45s,
+        box-shadow .45s,
+        transform .45s,
+        color .45s;
+}
+
+#success.active .panel-card {
+    animation: cardReveal .9s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+#success.active .panel-card:nth-child(1) {
+    animation-delay: .25s;
+}
+
+#success.active .panel-card:nth-child(2) {
+    animation-delay: .42s;
+}
+
+#success.active .panel-card:nth-child(3) {
+    animation-delay: .59s;
+}
+
+#success.active .panel-card:nth-child(4) {
+    animation-delay: .76s;
+}
+
+@keyframes cardReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.panel-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.09),
+        transparent 55%
+    );
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.panel-card:hover {
+    color: #fff;
+    border-color: rgba(255,255,255,.4);
+    background: rgba(255,255,255,.09);
+    box-shadow: 0 12px 40px rgba(255,255,255,.055);
+    transform: translateY(-5px);
+}
+
+.panel-card:hover::before {
+    opacity: 1;
+}
+
+.panel-card:active {
+    transform: scale(.96);
+}
+
+.panel-card span {
+    position: relative;
+    z-index: 1;
+}
+
+/* =================================
+   SUCCESS TRANSITION
+================================= */
 
 .success-title {
     position: relative;
     z-index: 2;
-    font-size: clamp(38px, 10vw, 90px);
+    font-size: clamp(34px, 8vw, 75px);
     font-weight: 900;
     letter-spacing: -.06em;
 
@@ -253,7 +469,9 @@ body {
     text-align: center;
 }
 
-/* Анимации */
+/* =================================
+   GENERAL ANIMATIONS
+================================= */
 
 @keyframes fadeIn {
     to { opacity: 1; }
@@ -266,18 +484,7 @@ body {
     }
 }
 
-@keyframes glow {
-    from {
-        transform: scale(.85);
-        opacity: .5;
-    }
-    to {
-        transform: scale(1.15);
-        opacity: 1;
-    }
-}
-
-/* Телефоны */
+/* MOBILE */
 
 @media (max-width: 600px) {
     .screen::before {
@@ -288,13 +495,36 @@ body {
     #codeInput {
         font-size: 22px;
     }
+
+    #success {
+        gap: 45px;
+        padding: 45px 20px;
+    }
+
+    .panel-grid {
+        gap: 12px;
+    }
+
+    .panel-card {
+        min-height: 125px;
+        font-size: 11px;
+        letter-spacing: 3px;
+        padding: 15px;
+    }
+
+    .success-subtitle {
+        letter-spacing: 4px;
+    }
 }
 
-/* Уменьшение движения */
-
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    html {
         scroll-behavior: auto !important;
+    }
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -302,13 +532,13 @@ body {
 
 <body>
 
-<!-- ПЕРВЫЙ ЭКРАН -->
+<!-- SCREEN 1 -->
 
 <section class="screen" id="intro">
     <h1 id="mainTitle">SOON!</h1>
 </section>
 
-<!-- ВТОРОЙ ЭКРАН -->
+<!-- SCREEN 2 -->
 
 <section class="screen" id="access">
 
@@ -317,6 +547,7 @@ body {
     </div>
 
     <form class="input-wrap" id="codeForm">
+
         <input
             id="codeInput"
             type="password"
@@ -327,49 +558,104 @@ body {
             aria-label="Access code"
             required
         >
+
+        <button type="button" id="continueBtn">
+            CONTINUE
+        </button>
+
     </form>
 
     <div id="message" aria-live="polite"></div>
 
 </section>
 
-<!-- ТРЕТИЙ ЭКРАН -->
+<!-- SCREEN 3 -->
 
 <section class="screen" id="success">
 
-    <div class="success-title">
-        ACCESS GRANTED
+    <div>
+        <div class="success-title">
+            ACCESS GRANTED
+        </div>
+
+        <div class="success-subtitle">
+            WELCOME TO THE NEXT STAGE
+        </div>
     </div>
 
-    <div class="success-subtitle">
-        WELCOME TO THE NEXT STAGE
+    <div class="panel-grid">
+
+        <a
+            class="panel-card"
+            href="https://t.me/Readbeforeyouwrite1"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <span>КАНАЛ</span>
+        </a>
+
+        <a
+            class="panel-card"
+            href="https://t.me/sexy_loser"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <span>ПРОФИЛЬ</span>
+        </a>
+
+        <a
+            class="panel-card"
+            href="https://t.me/+Dvpmr9JwdpIxY2E6"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <span>ADD</span>
+        </a>
+
+        <a
+            class="panel-card"
+            href="https://discord.gg/U3ydeAuC"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <span>DISCORD</span>
+        </a>
+
     </div>
 
 </section>
 
+<!-- RED OVERLAY -->
+
+<div id="redOverlay"></div>
+
 <script>
 
-// ЭЛЕМЕНТЫ
+// ELEMENTS
 
 const title = document.getElementById("mainTitle");
-const intro = document.getElementById("intro");
 const access = document.getElementById("access");
 const success = document.getElementById("success");
 
 const form = document.getElementById("codeForm");
 const input = document.getElementById("codeInput");
+const button = document.getElementById("continueBtn");
 const message = document.getElementById("message");
+
+const redOverlay = document.getElementById("redOverlay");
 
 let animationStarted = false;
 let unlocked = false;
+let failed = false;
 
-// НАЧАЛЬНАЯ АНИМАЦИЯ
+// INITIAL ANIMATION — PRESERVED
 
 window.addEventListener("load", () => {
 
     setTimeout(() => {
 
         if (animationStarted) return;
+
         animationStarted = true;
 
         title.classList.add("departing");
@@ -389,26 +675,36 @@ window.addEventListener("load", () => {
 
 });
 
-// ПРОВЕРКА КОДА
+// PREVENT ENTER SUBMISSION
 
 form.addEventListener("submit", (event) => {
-
     event.preventDefault();
+});
 
-    if (unlocked) return;
+// BUTTON CLICK — CODE CHECK
+
+button.addEventListener("click", () => {
+
+    if (unlocked || failed) return;
 
     const code = input.value.trim();
 
-    // ПРАВИЛЬНЫЙ КОД
+    // CORRECT CODE
 
     if (code === "7319102") {
 
         unlocked = true;
 
+        button.disabled = true;
+        input.disabled = true;
+
         message.textContent = "ACCESS CONFIRMED";
         message.className = "visible";
 
-        input.disabled = true;
+        // Smooth transition
+
+        access.style.transition = "opacity 1s ease";
+        access.style.opacity = "0";
 
         setTimeout(() => {
 
@@ -419,30 +715,41 @@ form.addEventListener("submit", (event) => {
                 block: "start"
             });
 
-        }, 500);
+        }, 550);
 
     }
 
-    // НЕПРАВИЛЬНЫЙ КОД
+    // WRONG CODE
 
     else {
 
-        message.textContent = "INVALID CODE";
-        message.className = "visible error";
+        failed = true;
 
-        input.value = "";
+        button.disabled = true;
+        input.disabled = true;
 
-        const wrap = document.querySelector(".input-wrap");
+        message.textContent = "ACCESS DENIED";
+        message.className = "visible";
 
-        wrap.classList.remove("shake");
+        // Hide current interface
 
-        void wrap.offsetWidth;
+        document.body.style.transition = "opacity 1.8s ease";
+        document.body.style.opacity = "0";
 
-        wrap.classList.add("shake");
+        // Red interference
 
         setTimeout(() => {
-            message.className = "";
-        }, 1800);
+
+            document.body.style.opacity = "1";
+            redOverlay.classList.add("active");
+
+        }, 700);
+
+        // Redirect
+
+        setTimeout(() => {
+            window.location.replace("about:blank");
+        }, 3400);
 
     }
 
