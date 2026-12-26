@@ -1,1335 +1,421 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080908">
+<meta name="theme-color" content="#070707">
 <title>SEXYLOSER</title>
 
 <style>
-:root {
-    --bg: #080908;
-    --panel: #101210;
-    --green: #a4e9ad;
-    --white: #ededeb;
-    --muted: #858983;
-    --line: rgba(255,255,255,.12);
+:root{
+ --bg:#070707;
+ --panel:#101010;
+ --red:#e32636;
+ --red2:#ff4050;
+ --green:#9bea9f;
+ --white:#f4f4f2;
+ --muted:#858585;
+ --line:rgba(255,255,255,.11);
 }
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+ width:100%;height:100%;overflow:hidden;
+ background:var(--bg);color:var(--white);
+ font-family:Arial,Helvetica,sans-serif
 }
-
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--bg);
+button,input{font:inherit}
+#app{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+.screen{
+ position:absolute;inset:0;
+ display:flex;align-items:center;justify-content:center
 }
-
-body {
-    color: var(--white);
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-button, input {
-    font: inherit;
-}
-
-#app {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    background: var(--bg);
-}
-
-.screen {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.hidden {
-    display: none !important;
-}
+.hidden{display:none!important}
 
 /* INTRO */
-
-#intro {
-    z-index: 3;
-    background: #050505;
-    transition: opacity 1s;
+#intro{z-index:20;background:#050505;transition:opacity .9s}
+#mainTitle{
+ font-size:clamp(78px,22vw,220px);
+ font-weight:900;letter-spacing:-.1em;padding-right:.1em;
+ color:transparent;background:linear-gradient(180deg,#fff,#666);
+ background-clip:text;-webkit-background-clip:text;
+ animation:titleIn 1.4s ease both
 }
-
-#mainTitle {
-    font-size: clamp(90px, 23vw, 290px);
-    font-weight: 900;
-    letter-spacing: -.1em;
-    padding-right: .1em;
-    color: transparent;
-    background: linear-gradient(180deg,#fff,#777);
-    background-clip: text;
-    -webkit-background-clip: text;
-    animation: titleIn 1.5s ease both;
+#mainTitle.departing{animation:titleOut 1.1s ease forwards}
+@keyframes titleIn{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-#mainTitle.departing {
-    animation: titleOut 2s cubic-bezier(.2,.7,.2,1) forwards;
-}
-
-@keyframes titleIn {
-    from { opacity: 0; transform: translateY(25px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes titleOut {
-    to {
-        opacity: 0;
-        transform: translateY(-80vh) scale(.8) rotate(-5deg);
-    }
+@keyframes titleOut{
+ to{opacity:0;transform:translateY(-55px) scale(.94)}
 }
 
 /* PASSWORD */
-
-#access {
-    z-index: 2;
-    flex-direction: column;
-    gap: 25px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .8s, visibility .8s;
-    background:
-        radial-gradient(ellipse at center, #172019 0%, #080908 65%);
+#access{
+ z-index:5;flex-direction:column;gap:22px;
+ background:radial-gradient(ellipse at 50% 45%,rgba(227,38,54,.11),transparent 58%),#070707;
+ opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s
 }
-
-#access.active {
-    opacity: 1;
-    visibility: visible;
+#access.active{opacity:1;visibility:visible}
+.access-caption{color:#858585;font:10px monospace;letter-spacing:5px}
+.input-wrap{width:min(340px,82vw)}
+#codeInput{
+ width:100%;padding:17px 8px;text-align:center;color:#fff;
+ background:rgba(255,255,255,.025);border:0;border-bottom:1px solid #555;
+ outline:none;font-size:23px;letter-spacing:10px;caret-color:var(--red2)
 }
-
-.access-caption {
-    color: #777e78;
-    font: 10px monospace;
-    letter-spacing: 5px;
+#codeInput:focus{border-color:var(--red2)}
+#codeInput::placeholder{color:#555;font-size:12px;letter-spacing:5px}
+#continueBtn{
+ width:100%;margin-top:17px;padding:17px;color:#fff;
+ background:linear-gradient(100deg,#a90e1c,#e32636);
+ border:1px solid rgba(255,80,90,.5);border-radius:3px;
+ font:11px monospace;font-weight:bold;letter-spacing:4px;
+ cursor:pointer;transition:.3s
 }
-
-.input-wrap {
-    width: min(330px,80vw);
+#continueBtn:hover{
+ filter:brightness(1.2);
+ box-shadow:0 0 28px rgba(227,38,54,.2);
+ transform:translateY(-2px)
 }
-
-#codeInput {
-    width: 100%;
-    padding: 17px 5px;
-    color: white;
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid #59615a;
-    outline: none;
-    text-align: center;
-    font-size: 24px;
-    letter-spacing: 10px;
-    caret-color: var(--green);
+#continueBtn:active{transform:scale(.98)}
+#continueBtn:disabled{opacity:.5;cursor:default}
+#message{
+ min-height:15px;color:var(--red2);
+ font:10px monospace;letter-spacing:3px;opacity:0
 }
+#message.visible{opacity:1}
 
-#codeInput:focus {
-    border-color: var(--green);
+/* AUTH TERMINAL */
+#terminal{
+ z-index:10;background:#050505;
+ opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s
 }
-
-#codeInput::placeholder {
-    color: #555;
-    font-size: 11px;
+#terminal.active{opacity:1;visibility:visible}
+.terminal-box{
+ width:min(560px,86vw);padding:30px;
+ border:1px solid rgba(227,38,54,.28);
+ background:rgba(15,10,11,.9);
+ box-shadow:0 20px 90px rgba(0,0,0,.5)
 }
-
-#continueBtn {
-    width: 100%;
-    margin-top: 25px;
-    padding: 16px;
-    border: 1px solid rgba(164,233,173,.35);
-    background: rgba(164,233,173,.06);
-    color: var(--green);
-    font: 11px monospace;
-    letter-spacing: 5px;
-    cursor: pointer;
-    transition: .3s;
+.terminal-header,.progress-info{
+ display:flex;justify-content:space-between;gap:10px;
+ color:#888;font:9px monospace;letter-spacing:2px
 }
-
-#continueBtn:hover {
-    background: rgba(164,233,173,.16);
-    box-shadow: 0 0 25px rgba(164,233,173,.12);
+.terminal-header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.terminal-header span:last-child{color:var(--green)}
+#terminalLines{
+ min-height:150px;padding-top:24px;color:#ff6b73;
+ font:12px/2 monospace;letter-spacing:1px
 }
-
-#continueBtn:active {
-    transform: scale(.98);
+.terminal-line{min-height:24px}
+.cursor{
+ display:inline-block;width:7px;height:14px;margin-left:4px;
+ background:var(--red2);vertical-align:middle;
+ animation:blink .8s steps(2) infinite
 }
-
-#continueBtn:disabled {
-    opacity: .5;
+@keyframes blink{50%{opacity:0}}
+.progress-info{margin-top:18px}
+.progress-track{height:2px;margin-top:11px;background:#302022}
+#progressBar{
+ height:100%;width:0;background:var(--red2);
+ box-shadow:0 0 12px var(--red);transition:width .3s
 }
-
-#message {
-    min-height: 15px;
-    color: #aaa;
-    font: 10px monospace;
-    letter-spacing: 3px;
-    opacity: 0;
-}
-
-#message.visible {
-    opacity: 1;
-}
-
-/* AUTHORIZATION */
-
-#terminal {
-    z-index: 8;
-    flex-direction: column;
-    background: #030604;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 1s, visibility 1s;
-}
-
-#terminal.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.terminal-box {
-    width: min(570px,85vw);
-    padding: 30px;
-    border: 1px solid rgba(164,233,173,.18);
-    background: rgba(9,17,11,.8);
-    box-shadow: 0 0 70px rgba(60,180,90,.07);
-}
-
-.terminal-header {
-    display: flex;
-    justify-content: space-between;
-    padding-bottom: 17px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid rgba(164,233,173,.15);
-    color: #78877b;
-    font: 9px monospace;
-    letter-spacing: 2px;
-}
-
-.terminal-header span:last-child {
-    color: var(--green);
-}
-
-#terminalLines {
-    min-height: 155px;
-    color: var(--green);
-    font: 12px/2 monospace;
-    letter-spacing: 1px;
-}
-
-.terminal-line {
-    min-height: 24px;
-}
-
-.cursor {
-    display: inline-block;
-    width: 7px;
-    height: 14px;
-    margin-left: 4px;
-    background: var(--green);
-    vertical-align: middle;
-    animation: blink .8s steps(2) infinite;
-}
-
-@keyframes blink {
-    50% { opacity: 0; }
-}
-
-.progress-info {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-    color: #859087;
-    font: 9px monospace;
-    letter-spacing: 2px;
-}
-
-.progress-track {
-    height: 2px;
-    margin-top: 10px;
-    background: #1d2b20;
-}
-
-#progressBar {
-    height: 100%;
-    width: 0;
-    background: var(--green);
-    box-shadow: 0 0 12px var(--green);
-    transition: width .3s;
-}
-
-#particleCanvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+#particleCanvas{
+ position:absolute;inset:0;width:100%;height:100%;
+ pointer-events:none
 }
 
 /* MAIN PAGE */
-
-#success {
-    z-index: 5;
-    display: block;
-    padding: 30px 6vw;
-    background: #080908;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 1.3s, visibility 1.3s;
+#success{
+ z-index:4;display:block;padding:28px 6vw;
+ background:radial-gradient(ellipse at 72% 38%,rgba(227,38,54,.075),transparent 48%),#070707;
+ opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s
 }
-
-#success.active {
-    opacity: 1;
-    visibility: visible;
+#success.active{opacity:1;visibility:visible}
+.main-container{
+ width:min(1080px,100%);height:100%;margin:auto;
+ display:flex;flex-direction:column
 }
-
-.main-container {
-    width: min(1180px,100%);
-    height: 100%;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;
+ padding-bottom:19px;border-bottom:1px solid var(--line);opacity:0
 }
-
-/* TOP BAR */
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 22px;
-    border-bottom: 1px solid var(--line);
-    opacity: 0;
-    transform: translateY(-15px);
+#success.active .topbar{animation:appear .7s .15s forwards}
+.logo{font-size:15px;font-weight:900;letter-spacing:4px}
+.logo span{color:var(--red2)}
+.top-status{
+ display:flex;align-items:center;gap:9px;color:var(--green);
+ font:10px monospace;letter-spacing:2px
 }
-
-#success.active .topbar {
-    animation: appear .8s .2s forwards;
+.status-dot{
+ width:7px;height:7px;border-radius:50%;
+ background:var(--green);box-shadow:0 0 13px rgba(155,234,159,.8);
+ animation:pulse 2s infinite
 }
-
-.logo {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
+@keyframes pulse{50%{opacity:.4}}
+.hero{
+ flex:1;min-height:0;display:flex;align-items:center;
+ justify-content:space-between;gap:35px;padding:24px 0
 }
-
-.logo span {
-    color: var(--green);
+.hero-content{opacity:0;transform:translateY(20px)}
+#success.active .hero-content{animation:appear .8s .3s forwards}
+.hero-title{
+ font-size:clamp(65px,11vw,125px);font-weight:900;
+ line-height:.84;letter-spacing:-.095em
 }
-
-.top-status {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #a4aaa4;
-    font: 9px monospace;
-    letter-spacing: 2px;
+.hero-title span{
+ display:block;color:transparent;
+ -webkit-text-stroke:1px rgba(255,255,255,.62)
 }
-
-.status-dot {
-    width: 6px;
-    height: 6px;
-    background: #8be69a;
-    border-radius: 50%;
-    box-shadow: 0 0 10px #8be69a;
+.connection{
+ margin-top:27px;color:var(--green);
+ font:10px monospace;letter-spacing:2px
 }
+.connection strong{color:var(--green);font-weight:normal}
 
-/* HERO */
-
-.hero {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    align-items: center;
-    gap: 50px;
-    padding: 35px 0;
+/* RED EMBLEM */
+.hero-art{
+ position:relative;width:min(34%,310px);aspect-ratio:1/1.08;
+ flex-shrink:0;display:flex;align-items:center;justify-content:center;
+ overflow:hidden;border:1px solid rgba(227,38,54,.32);
+ background:radial-gradient(circle at center,rgba(227,38,54,.19),transparent 52%),linear-gradient(145deg,#160b0d,#090909);
+ opacity:0;transform:translateY(20px) scale(.97)
 }
-
-.hero-content {
-    opacity: 0;
-    transform: translateY(25px);
+#success.active .hero-art{animation:artIn .9s .45s forwards}
+.art-ring{
+ position:absolute;width:76%;aspect-ratio:1;
+ border:1px solid rgba(255,65,78,.4);
+ border-radius:50%;animation:rotate 24s linear infinite
 }
-
-#success.active .hero-content {
-    animation: appear 1s .45s forwards;
+.art-ring:before,.art-ring:after{
+ content:"";position:absolute;inset:13%;
+ border:1px solid rgba(255,255,255,.12);border-radius:50%
 }
-
-.hero-label {
-    color: var(--green);
-    font: 10px monospace;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
+.art-ring:after{inset:27%;border-color:rgba(255,65,78,.35)}
+.art-core{
+ position:relative;z-index:1;
+ font-size:clamp(45px,7vw,78px);font-weight:900;
+ letter-spacing:-.12em;color:#f5f5f5;
+ text-shadow:0 0 30px rgba(227,38,54,.22)
 }
-
-.hero-title {
-    font-size: clamp(55px,9vw,115px);
-    line-height: .88;
-    letter-spacing: -.085em;
-    font-weight: 800;
-}
-
-.hero-title span {
-    display: block;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255,255,255,.55);
-}
-
-.hero-description {
-    max-width: 370px;
-    margin-top: 28px;
-    color: #929790;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.hero-bottom {
-    margin-top: 35px;
-    color: #69716b;
-    font: 9px monospace;
-    letter-spacing: 2px;
-}
-
-.hero-bottom span {
-    color: #d0d5d0;
-}
-
-/* HERO IMAGE */
-
-.hero-image {
-    height: min(53vh,430px);
-    min-height: 210px;
-    position: relative;
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(25px) scale(.97);
-}
-
-#success.active .hero-image {
-    animation: imageIn 1.2s .65s forwards;
-}
-
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(1) brightness(.65) contrast(1.1);
-    transition: transform 1s, filter 1s;
-}
-
-.hero-image:hover img {
-    transform: scale(1.045);
-    filter: grayscale(.5) brightness(.8);
-}
-
-.hero-image::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(0deg,rgba(0,0,0,.65),transparent 55%),
-        linear-gradient(90deg,rgba(5,10,6,.2),transparent);
-    pointer-events: none;
-}
-
-.image-caption {
-    position: absolute;
-    z-index: 1;
-    bottom: 20px;
-    left: 20px;
-    color: #e5e9e5;
-    font: 9px monospace;
-    letter-spacing: 3px;
-}
-
-.image-index {
-    position: absolute;
-    z-index: 1;
-    top: 20px;
-    right: 20px;
-    color: var(--green);
-    font: 9px monospace;
-    letter-spacing: 2px;
-}
+.art-core span{color:var(--red2)}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes artIn{to{opacity:1;transform:translateY(0) scale(1)}}
 
 /* LINKS */
-
-.links-section {
-    opacity: 0;
-    transform: translateY(25px);
-    border-top: 1px solid var(--line);
+.links-section{opacity:0;transform:translateY(18px)}
+#success.active .links-section{animation:appear .8s .6s forwards}
+.links-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
 }
-
-#success.active .links-section {
-    animation: appear .9s .85s forwards;
+.link-item{
+ position:relative;min-width:0;min-height:112px;
+ display:flex;flex-direction:column;justify-content:space-between;
+ padding:17px 19px;overflow:hidden;text-decoration:none;color:var(--white);
+ border:1px solid var(--line);border-radius:3px;
+ background:linear-gradient(145deg,#131011,#0b090a);
+ transition:transform .3s,border-color .3s,background .3s,box-shadow .3s
 }
-
-.links-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 0;
-    color: #7d847e;
-    font: 9px monospace;
-    letter-spacing: 3px;
+.link-item:before{
+ content:"";position:absolute;left:0;bottom:0;
+ width:0;height:2px;background:var(--red2);transition:width .35s
 }
-
-.links-heading span:last-child {
-    color: var(--green);
+.link-item:hover,.link-item:focus-visible{
+ outline:none;transform:translateY(-4px);
+ border-color:rgba(255,64,80,.55);background:#170d0f;
+ box-shadow:0 9px 28px rgba(180,0,20,.08)
 }
-
-.links-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+.link-item:hover:before,.link-item:focus-visible:before{width:100%}
+.link-top{
+ display:flex;justify-content:space-between;color:#858585;
+ font:9px monospace;letter-spacing:2px
 }
+.link-arrow{color:var(--red2);font-size:19px;transition:transform .3s}
+.link-item:hover .link-arrow{transform:translate(4px,-4px)}
+.link-name{font-size:18px;font-weight:800;letter-spacing:3px;transition:color .3s}
+.link-item:hover .link-name{color:var(--red2)}
+.link-bottom{color:#777;font:8px monospace;letter-spacing:1.5px}
+@keyframes appear{to{opacity:1;transform:translateY(0)}}
 
-.link-item {
-    min-width: 0;
-    min-height: 105px;
-    padding: 19px 17px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-decoration: none;
-    color: var(--white);
-    border-right: 1px solid var(--line);
-    background: transparent;
-    position: relative;
-    overflow: hidden;
-    transition: background .4s, color .4s;
+/* WRONG CODE */
+#redOverlay{
+ position:fixed;inset:0;z-index:30;background:#85000d;
+ opacity:0;visibility:hidden
 }
-
-.link-item:last-child {
-    border-right: 0;
+#redOverlay.active{visibility:visible;animation:redAttack 2.5s forwards}
+#redOverlay:before{
+ content:"";position:absolute;inset:-50%;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.06) 4px,transparent 5px);
+ animation:interference .12s infinite
 }
-
-.link-item::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 2px;
-    background: var(--green);
-    transition: width .4s;
+@keyframes redAttack{
+ 0%{opacity:0}
+ 30%{opacity:.4}
+ 100%{opacity:1}
 }
-
-.link-item:hover,
-.link-item:focus-visible {
-    background: rgba(164,233,173,.055);
-    outline: none;
-}
-
-.link-item:hover::before,
-.link-item:focus-visible::before {
-    width: 100%;
-}
-
-.link-top {
-    display: flex;
-    justify-content: space-between;
-    color: #777e78;
-    font: 9px monospace;
-    letter-spacing: 2px;
-}
-
-.link-arrow {
-    color: var(--green);
-    font-size: 17px;
-    transition: transform .3s;
-}
-
-.link-item:hover .link-arrow {
-    transform: translate(4px,-4px);
-}
-
-.link-name {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    transition: color .3s;
-}
-
-.link-item:hover .link-name {
-    color: var(--green);
-}
-
-.link-bottom {
-    color: #737b74;
-    font: 8px monospace;
-    letter-spacing: 1px;
-}
-
-/* FOOTER */
-
-.footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding-top: 17px;
-    color: #626a63;
-    font: 8px monospace;
-    letter-spacing: 2px;
-    opacity: 0;
-}
-
-#success.active .footer {
-    animation: appear .8s 1.1s forwards;
-}
-
-@keyframes appear {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes imageIn {
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* WRONG PASSWORD */
-
-#redOverlay {
-    position: fixed;
-    inset: 0;
-    z-index: 30;
-    background: #850000;
-    opacity: 0;
-    visibility: hidden;
-}
-
-#redOverlay.active {
-    visibility: visible;
-    animation: redAttack 2.5s forwards;
-}
-
-#redOverlay::before {
-    content: "";
-    position: absolute;
-    inset: -50%;
-    background: repeating-linear-gradient(
-        0deg,transparent 0 3px,
-        rgba(255,255,255,.06) 4px,
-        transparent 5px
-    );
-    animation: interference .12s infinite;
-}
-
-@keyframes redAttack {
-    0% { opacity: 0; }
-    30% { opacity: .4; }
-    100% { opacity: 1; }
-}
-
-@keyframes interference {
-    50% { transform: translateY(3%); }
-}
+@keyframes interference{50%{transform:translateY(3%)}}
 
 /* MOBILE */
-
-@media(max-width:700px) {
-    #success {
-        padding: calc(18px + env(safe-area-inset-top)) 20px
-                 calc(15px + env(safe-area-inset-bottom));
-    }
-
-    .topbar {
-        padding-bottom: 15px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr .75fr;
-        gap: 13px;
-        padding: 20px 0;
-    }
-
-    .hero-label {
-        font-size: 8px;
-        letter-spacing: 2px;
-        margin-bottom: 17px;
-    }
-
-    .hero-title {
-        font-size: clamp(43px,10vw,67px);
-    }
-
-    .hero-description {
-        font-size: 10px;
-        line-height: 1.6;
-        margin-top: 17px;
-    }
-
-    .hero-bottom {
-        font-size: 8px;
-        margin-top: 18px;
-        letter-spacing: 1px;
-    }
-
-    .hero-image {
-        height: 32vh;
-        min-height: 175px;
-    }
-
-    .image-caption {
-        left: 10px;
-        bottom: 12px;
-        font-size: 7px;
-        letter-spacing: 1px;
-    }
-
-    .image-index {
-        top: 12px;
-        right: 10px;
-        font-size: 7px;
-    }
-
-    .links-heading {
-        padding: 13px 0;
-        font-size: 8px;
-        letter-spacing: 2px;
-    }
-
-    .links-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .link-item {
-        min-height: 77px;
-        padding: 11px 12px;
-    }
-
-    .link-item:nth-child(2) {
-        border-right: 0;
-    }
-
-    .link-item:nth-child(-n+2) {
-        border-bottom: 1px solid var(--line);
-    }
-
-    .link-name {
-        font-size: 13px;
-    }
-
-    .link-top {
-        font-size: 8px;
-    }
-
-    .link-bottom {
-        font-size: 7px;
-    }
-
-    .footer {
-        font-size: 7px;
-        letter-spacing: 1px;
-    }
+@media(max-width:700px){
+ #success{
+  padding:calc(18px + env(safe-area-inset-top)) 20px calc(15px + env(safe-area-inset-bottom))
+ }
+ .topbar{padding-bottom:15px}
+ .logo{font-size:13px;letter-spacing:3px}
+ .top-status{font-size:8px;letter-spacing:1.5px}
+ .hero{gap:12px;padding:18px 0}
+ .hero-title{font-size:clamp(48px,11vw,76px)}
+ .connection{font-size:8px;margin-top:19px;letter-spacing:1.3px}
+ .hero-art{width:35%;min-width:112px}
+ .art-core{font-size:43px}
+ .link-item{min-height:91px;padding:12px}
+ .link-top{font-size:8px;letter-spacing:1px}
+ .link-name{font-size:14px;letter-spacing:2px}
+ .link-bottom{font-size:7px}
 }
-
-@media(max-width:390px) {
-    .hero {
-        grid-template-columns: 1fr .65fr;
-    }
-
-    .hero-title {
-        font-size: 43px;
-    }
-
-    .hero-description {
-        font-size: 9px;
-    }
-
-    .hero-image {
-        min-height: 160px;
-    }
-
-    .link-item {
-        min-height: 69px;
-        padding: 9px;
-    }
-
-    .link-name {
-        font-size: 12px;
-    }
+@media(max-width:380px){
+ #success{padding-left:15px;padding-right:15px}
+ .hero-title{font-size:45px}
+ .hero-art{min-width:100px}
+ .link-item{min-height:83px;padding:10px}
+ .link-name{font-size:12px}
 }
-
-@media(max-height:650px) {
-    #success {
-        padding-top: 12px;
-        padding-bottom: 12px;
-    }
-
-    .hero {
-        padding: 12px 0;
-    }
-
-    .hero-image {
-        height: 36vh;
-        min-height: 140px;
-    }
-
-    .hero-description {
-        margin-top: 12px;
-    }
-
-    .hero-bottom {
-        margin-top: 12px;
-    }
-
-    .link-item {
-        min-height: 75px;
-    }
+@media(max-height:700px){
+ #success{padding-top:12px;padding-bottom:12px}
+ .hero{padding:12px 0}
+ .link-item{min-height:82px}
 }
-
-@media(prefers-reduced-motion:reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
-
-/* ===== SEXYLOSER — NEW DARK INTERFACE ===== */
-
-:root {
-    --bg: #050605;
-    --panel: #0c0e0c;
-    --green: #a5e8ae;
-    --white: #f1f1ef;
-    --muted: #777e78;
-    --line: rgba(255,255,255,.09);
-}
-
-#success {
-    padding: 28px 6vw;
-    background:
-        radial-gradient(ellipse at 50% 35%, rgba(105,150,110,.09), transparent 55%),
-        #050605;
-    overflow: hidden;
-}
-
-.main-container {
-    width: min(1050px, 100%);
-    position: relative;
-    z-index: 1;
-}
-
-.topbar {
-    padding-bottom: 20px;
-    border-color: var(--line);
-}
-
-.logo {
-    font-size: 15px;
-    letter-spacing: 4px;
-}
-
-.logo span {
-    color: var(--green);
-}
-
-/* MAIN TITLE */
-
-.hero {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    padding: 25px 0 35px;
-    align-items: center;
-}
-
-.hero-content {
-    width: 100%;
-}
-
-.hero-image {
-    display: none;
-}
-
-.hero-label {
-    font-size: 10px;
-    letter-spacing: 5px;
-    margin-bottom: 22px;
-    color: var(--green);
-}
-
-.hero-title {
-    font-size: clamp(58px, 10vw, 112px);
-    line-height: .95;
-    letter-spacing: -.085em;
-    font-weight: 800;
-    color: var(--white);
-}
-
-.hero-title span {
-    display: inline;
-    color: var(--green);
-    -webkit-text-stroke: 0;
-}
-
-.hero-description {
-    max-width: 430px;
-    margin-top: 22px;
-    color: #929892;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.hero-bottom {
-    margin-top: 25px;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #747b75;
-}
-
-.hero-bottom span {
-    color: var(--green);
-}
-
-/* NAVIGATION LINKS */
-
-.links-section {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.links-heading {
-    padding: 19px 0;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-.links-heading span:last-child {
-    color: var(--green);
-}
-
-.links-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    border: 0;
-}
-
-.link-item {
-    min-height: 125px;
-    padding: 19px 20px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: linear-gradient(145deg, #101310, #090a09);
-    transition:
-        background .35s ease,
-        border-color .35s ease,
-        transform .35s ease;
-}
-
-.link-item:last-child {
-    border-right: 1px solid var(--line);
-}
-
-.link-item::before {
-    height: 2px;
-    background: var(--green);
-}
-
-.link-item:hover,
-.link-item:focus-visible {
-    background: #141a14;
-    border-color: rgba(165,232,174,.4);
-    transform: translateY(-3px);
-}
-
-.link-top {
-    font-size: 9px;
-    color: #858b85;
-    letter-spacing: 2px;
-}
-
-.link-arrow {
-    font-size: 20px;
-    color: var(--green);
-}
-
-.link-name {
-    font-size: 19px;
-    letter-spacing: 3px;
-    font-weight: 700;
-}
-
-.link-bottom {
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #737b74;
-}
-
-.link-item:hover .link-name {
-    color: var(--green);
-}
-
-/* FOOTER */
-
-.footer {
-    padding-top: 20px;
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-/* MOBILE */
-
-@media (max-width: 700px) {
-    #success {
-        padding:
-            calc(22px + env(safe-area-inset-top))
-            20px
-            calc(18px + env(safe-area-inset-bottom));
-    }
-
-    .topbar {
-        padding-bottom: 17px;
-    }
-
-    .logo {
-        font-size: 13px;
-        letter-spacing: 3px;
-    }
-
-    .top-status {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    #currentDate {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .hero {
-        padding: 25px 0 30px;
-    }
-
-    .hero-label {
-        font-size: 9px;
-        letter-spacing: 3px;
-        margin-bottom: 18px;
-    }
-
-    .hero-title {
-        font-size: clamp(48px, 12vw, 75px);
-        line-height: 1;
-    }
-
-    .hero-description {
-        max-width: 330px;
-        font-size: 12px;
-        line-height: 1.7;
-        margin-top: 17px;
-    }
-
-    .hero-bottom {
-        margin-top: 20px;
-        font-size: 8px;
-    }
-
-    .links-heading {
-        padding: 15px 0;
-        font-size: 8px;
-        letter-spacing: 2px;
-    }
-
-    .links-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-    }
-
-    .link-item {
-        min-height: 105px;
-        padding: 13px 12px;
-        border: 1px solid var(--line) !important;
-    }
-
-    .link-name {
-        font-size: 15px;
-        letter-spacing: 2px;
-    }
-
-    .link-top {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .link-bottom {
-        font-size: 7px;
-        letter-spacing: 1px;
-    }
-
-    .footer {
-        padding-top: 16px;
-        font-size: 7px;
-        letter-spacing: 1px;
-    }
-}
-
-@media (max-width: 370px) {
-    .hero-title {
-        font-size: 45px;
-    }
-
-    .link-item {
-        min-height: 94px;
-        padding: 11px 9px;
-    }
-
-    .link-name {
-        font-size: 13px;
-    }
-}
-
-@media (max-height: 700px) {
-    #success {
-        padding-top: 12px;
-        padding-bottom: 12px;
-    }
-
-    .hero {
-        padding: 12px 0 18px;
-    }
-
-    .hero-description {
-        margin-top: 12px;
-    }
-
-    .hero-bottom {
-        margin-top: 12px;
-    }
-
-    .link-item {
-        min-height: 90px;
-    }
-}
-
-/* ANIMATIONS */
-
-@keyframes newLinkIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-#success.active .link-item {
-    animation: newLinkIn .65s both;
-}
-
-#success.active .link-item:nth-child(1) {
-    animation-delay: 1s;
-}
-
-#success.active .link-item:nth-child(2) {
-    animation-delay: 1.12s;
-}
-
-#success.active .link-item:nth-child(3) {
-    animation-delay: 1.24s;
-}
-
-#success.active .link-item:nth-child(4) {
-    animation-delay: 1.36s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #success.active .link-item {
-        animation: none;
-    }
-}
-
 </style>
 </head>
 
 <body>
 <div id="app">
 
-<section class="screen" id="intro">
-    <h1 id="mainTitle">SOON!</h1>
-</section>
+ <section class="screen" id="intro">
+  <h1 id="mainTitle">SOON!</h1>
+ </section>
 
-<section class="screen" id="access">
-    <div class="access-caption">ENTER THE ACCESS CODE</div>
+ <section class="screen" id="access">
+  <div class="access-caption">ENTER THE ACCESS CODE</div>
 
-    <form class="input-wrap" id="codeForm">
-        <input
-            id="codeInput"
-            type="password"
-            inputmode="numeric"
-            autocomplete="off"
-            maxlength="7"
-            placeholder="•••••••"
-            required
-        >
-        <button type="button" id="continueBtn">CONTINUE</button>
-    </form>
+  <form class="input-wrap" id="codeForm">
+   <input
+    id="codeInput"
+    type="password"
+    inputmode="numeric"
+    autocomplete="off"
+    maxlength="7"
+    placeholder="•••••••"
+    required
+   >
+   <button type="submit" id="continueBtn">CONTINUE</button>
+  </form>
 
-    <div id="message"></div>
-</section>
+  <div id="message"></div>
+ </section>
 
-<section class="screen" id="terminal">
-    <div class="terminal-box">
-        <div class="terminal-header">
-            <span>AUTHENTICATION SYSTEM</span>
-            <span>● CONNECTED</span>
-        </div>
+ <section class="screen" id="terminal">
+  <div class="terminal-box">
+   <div class="terminal-header">
+    <span>AUTHENTICATION SYSTEM</span>
+    <span>● CONNECTED</span>
+   </div>
 
-        <div id="terminalLines"></div>
+   <div id="terminalLines"></div>
 
-        <div class="progress-info">
-            <span id="progressLabel">INITIALIZING</span>
-            <span id="progressValue">00%</span>
-        </div>
+   <div class="progress-info">
+    <span id="progressLabel">INITIALIZING</span>
+    <span id="progressValue">00%</span>
+   </div>
 
-        <div class="progress-track">
-            <div id="progressBar"></div>
-        </div>
+   <div class="progress-track">
+    <div id="progressBar"></div>
+   </div>
+  </div>
+
+  <canvas id="particleCanvas"></canvas>
+ </section>
+
+ <section class="screen" id="success">
+  <div class="main-container">
+
+   <header class="topbar">
+    <div class="logo">SEXY<span>LOSER</span></div>
+    <div class="top-status">
+     <i class="status-dot"></i> ONLINE
+    </div>
+   </header>
+
+   <main class="hero">
+    <div class="hero-content">
+     <h2 class="hero-title">SEXY<span>LOSER.</span></h2>
+     <div class="connection">
+      CONNECTION STATUS: <strong>ESTABLISHED</strong>
+     </div>
     </div>
 
-    <canvas id="particleCanvas"></canvas>
-</section>
-
-<section class="screen" id="success">
-
-    <div class="main-container">
-
-        <header class="topbar">
-            <div class="logo">SEXY<span>LOSER</span></div>
-
-            <div class="top-status">
-                <i class="status-dot"></i>
-                SYSTEM ONLINE
-            </div>
-
-            <div class="top-status" id="currentDate"></div>
-        </header>
-
-        <main class="hero">
-
-            <div class="hero-content">
-
-                <div class="hero-label">PRIVATE SPACE / 2026</div>
-
-                <h2 class="hero-title">
-                    SEXY
-                    <span>LOSER.</span>
-                </h2>
-
-                <p class="hero-description">
-                    Welcome to my private space.
-                    Here you can find all my platforms,
-                    updates and personal pages.
-                </p>
-
-                <div class="hero-bottom">
-                    CONNECTION STATUS: <span>ESTABLISHED</span>
-                </div>
-
-            </div>
-
-            <div class="hero-image">
-                <img
-                    src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
-                    alt="Atmospheric night city"
-                >
-                <div class="image-index">01 / PRIVATE COLLECTION</div>
-                <div class="image-caption">A DIFFERENT SIDE OF THE WORLD</div>
-            </div>
-
-        </main>
-
-        <section class="links-section">
-
-            <div class="links-heading">
-                <span>EXPLORE MY PLATFORMS</span>
-                <span>04 DESTINATIONS</span>
-            </div>
-
-            <nav class="links-grid">
-
-                <a class="link-item"
-                   href="https://t.me/Readbeforeyouwrite1"
-                   target="_blank" rel="noopener noreferrer">
-                    <div class="link-top">
-                        <span>01 / TELEGRAM</span>
-                        <span class="link-arrow">↗</span>
-                    </div>
-                    <div class="link-name">CHANNEL</div>
-                    <div class="link-bottom">NEWS & UPDATES</div>
-                </a>
-
-                <a class="link-item"
-                   href="https://t.me/sexy_loser"
-                   target="_blank" rel="noopener noreferrer">
-                    <div class="link-top">
-                        <span>02 / TELEGRAM</span>
-                        <span class="link-arrow">↗</span>
-                    </div>
-                    <div class="link-name">PROFILE</div>
-                    <div class="link-bottom">PERSONAL PAGE</div>
-                </a>
-
-                <a class="link-item"
-                   href="https://t.me/+Dvpmr9JwdpIxY2E6"
-                   target="_blank" rel="noopener noreferrer">
-                    <div class="link-top">
-                        <span>03 / COMMUNITY</span>
-                        <span class="link-arrow">↗</span>
-                    </div>
-                    <div class="link-name">ADD</div>
-                    <div class="link-bottom">JOIN THE SPACE</div>
-                </a>
-
-                <a class="link-item"
-                   href="https://discord.gg/U3ydeAuC"
-                   target="_blank" rel="noopener noreferrer">
-                    <div class="link-top">
-                        <span>04 / DISCORD</span>
-                        <span class="link-arrow">↗</span>
-                    </div>
-                    <div class="link-name">DISCORD</div>
-                    <div class="link-bottom">COMMUNITY SERVER</div>
-                </a>
-
-            </nav>
-
-        </section>
-
-        <footer class="footer">
-            <span>SEXYLOSER © 2026</span>
-            <span>PRIVATE ACCESS ONLY</span>
-        </footer>
-
+    <div class="hero-art" aria-label="SEXYLOSER emblem">
+     <div class="art-ring"></div>
+     <div class="art-core">S<span>.</span>L</div>
     </div>
-</section>
+   </main>
 
-<div id="redOverlay"></div>
+   <section class="links-section">
+    <nav class="links-grid" aria-label="Social links">
 
+     <a class="link-item" href="https://t.me/Readbeforeyouwrite1" target="_blank" rel="noopener noreferrer">
+      <div class="link-top">
+       <span>01 / TELEGRAM</span>
+       <span class="link-arrow">↗</span>
+      </div>
+      <div class="link-name">CHANNEL</div>
+      <div class="link-bottom">NEWS &amp; UPDATES</div>
+     </a>
+
+     <a class="link-item" href="https://t.me/sexy_loser" target="_blank" rel="noopener noreferrer">
+      <div class="link-top">
+       <span>02 / TELEGRAM</span>
+       <span class="link-arrow">↗</span>
+      </div>
+      <div class="link-name">PROFILE</div>
+      <div class="link-bottom">PERSONAL PAGE</div>
+     </a>
+
+     <a class="link-item" href="https://t.me/+Dvpmr9JwdpIxY2E6" target="_blank" rel="noopener noreferrer">
+      <div class="link-top">
+       <span>03 / COMMUNITY</span>
+       <span class="link-arrow">↗</span>
+      </div>
+      <div class="link-name">ADD</div>
+      <div class="link-bottom">JOIN THE SPACE</div>
+     </a>
+
+     <a class="link-item" href="https://discord.gg/U3ydeAuC" target="_blank" rel="noopener noreferrer">
+      <div class="link-top">
+       <span>04 / DISCORD</span>
+       <span class="link-arrow">↗</span>
+      </div>
+      <div class="link-name">DISCORD</div>
+      <div class="link-bottom">COMMUNITY SERVER</div>
+     </a>
+
+    </nav>
+   </section>
+  </div>
+ </section>
+
+ <div id="redOverlay"></div>
 </div>
 
 <script>
+"use strict";
+
+/* ELEMENTS */
 const intro = document.getElementById("intro");
 const title = document.getElementById("mainTitle");
 const access = document.getElementById("access");
@@ -1348,233 +434,203 @@ const progressLabel = document.getElementById("progressLabel");
 
 const redOverlay = document.getElementById("redOverlay");
 
-let introStarted = false;
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
 let unlocked = false;
 let failed = false;
 let particleFrame = 0;
 
-const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+/* INTRO: автоматический переход к вводу пароля */
+async function startIntro() {
+ await wait(1800);
 
-/* INTRO */
+ title.classList.add("departing");
 
-window.addEventListener("load", async () => {
-    await wait(1700);
+ await wait(1100);
 
-    if (introStarted) return;
-    introStarted = true;
+ intro.style.opacity = "0";
 
-    title.classList.add("departing");
+ await wait(900);
 
-    await wait(1500);
+ intro.classList.add("hidden");
+ access.classList.add("active");
 
-    intro.style.opacity = "0";
-
-    await wait(400);
-
-    intro.classList.add("hidden");
-    access.classList.add("active");
-
-    setTimeout(() => {
-        input.focus({preventScroll:true});
-    }, 250);
-});
-
-/* FORM */
-
-form.addEventListener("submit", event => {
-    event.preventDefault();
-});
-
-input.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        button.click();
-    }
-});
-
-/* PASSWORD */
-
-button.addEventListener("click", async () => {
-    if (unlocked || failed) return;
-
-    if (input.value.trim() !== "7319102") {
-        failed = true;
-
-        button.disabled = true;
-        input.disabled = true;
-
-        message.textContent = "ACCESS DENIED";
-        message.classList.add("visible");
-
-        document.body.style.transition = "opacity 1.5s";
-        document.body.style.opacity = "0";
-
-        setTimeout(() => {
-            document.body.style.opacity = "1";
-            redOverlay.classList.add("active");
-        }, 700);
-
-        setTimeout(() => {
-            window.location.replace("about:blank");
-        }, 3400);
-
-        return;
-    }
-
-    unlocked = true;
-    button.disabled = true;
-    input.disabled = true;
-
-    message.textContent = "ACCESS CONFIRMED";
-    message.classList.add("visible");
-
-    access.style.opacity = "0";
-
-    await wait(650);
-
-    access.classList.remove("active");
-    access.classList.add("hidden");
-
-    terminal.classList.add("active");
-
-    await runAuthorization();
-});
-
-/* TYPING */
-
-async function typeLine(text, speed = 35) {
-    const row = document.createElement("div");
-    row.className = "terminal-line";
-    linesBox.appendChild(row);
-
-    for (const char of text) {
-        row.textContent += char;
-        await wait(speed);
-    }
+ setTimeout(() => {
+  input.focus();
+ }, 300);
 }
 
+/* PASSWORD FORM */
+form.addEventListener("submit", async event => {
+ event.preventDefault();
+
+ if (unlocked || failed) return;
+
+ const enteredCode = input.value.trim();
+
+ if (enteredCode !== "7319102") {
+  failed = true;
+
+  button.disabled = true;
+  input.disabled = true;
+
+  message.textContent = "ACCESS DENIED";
+  message.classList.add("visible");
+
+  document.body.style.transition = "opacity 1.3s";
+  document.body.style.opacity = "0";
+
+  await wait(650);
+
+  document.body.style.opacity = "1";
+  redOverlay.classList.add("active");
+
+  await wait(2600);
+
+  window.location.replace("about:blank");
+  return;
+ }
+
+ unlocked = true;
+
+ button.disabled = true;
+ input.disabled = true;
+
+ message.textContent = "ACCESS CONFIRMED";
+ message.classList.add("visible");
+
+ access.style.opacity = "0";
+
+ await wait(700);
+
+ access.classList.remove("active");
+ access.classList.add("hidden");
+
+ terminal.classList.add("active");
+
+ await runAuthorization();
+});
+
+/* TERMINAL TEXT */
+async function typeLine(text, speed = 32) {
+ const row = document.createElement("div");
+ row.className = "terminal-line";
+ linesBox.appendChild(row);
+
+ for (const char of text) {
+  row.textContent += char;
+  await wait(speed);
+ }
+}
+
+/* PROGRESS */
 async function setProgress(value, label) {
-    progressBar.style.width = value + "%";
-    progressValue.textContent = String(value).padStart(2,"0") + "%";
-    progressLabel.textContent = label;
-    await wait(350);
+ progressBar.style.width = value + "%";
+ progressValue.textContent = String(value).padStart(2, "0") + "%";
+ progressLabel.textContent = label;
+
+ await wait(300);
 }
 
-/* AUTHORIZATION */
-
+/* AUTHORIZATION SEQUENCE */
 async function runAuthorization() {
-    const sequence = [
-        ["ACCESS GRANTED", 35, 18, "ACCESS ACCEPTED"],
-        ["IDENTITY VERIFIED", 38, 40, "IDENTITY CHECK"],
-        ["ENCRYPTION: ACTIVE", 34, 62, "ENCRYPTION ENABLED"],
-        ["ESTABLISHING SECURE CONNECTION...", 30, 85, "CONNECTING"],
-        ["WELCOME, SEXYLOSER", 42, 100, "CONNECTION ESTABLISHED"]
-    ];
+ const sequence = [
+  ["ACCESS GRANTED", 32, 18, "ACCESS ACCEPTED"],
+  ["IDENTITY VERIFIED", 34, 40, "IDENTITY CHECK"],
+  ["ENCRYPTION: ACTIVE", 30, 62, "ENCRYPTION ENABLED"],
+  ["ESTABLISHING SECURE CONNECTION...", 27, 85, "CONNECTING"],
+  ["WELCOME, SEXYLOSER", 36, 100, "CONNECTION ESTABLISHED"]
+ ];
 
-    for (const [line, speed, percent, label] of sequence) {
-        await typeLine(line, speed);
-        await setProgress(percent, label);
-        await wait(420);
-    }
+ for (const [line, speed, percent, label] of sequence) {
+  await typeLine(line, speed);
+  await setProgress(percent, label);
+  await wait(350);
+ }
 
-    const cursor = document.createElement("span");
-    cursor.className = "cursor";
-    linesBox.lastElementChild.appendChild(cursor);
+ const cursor = document.createElement("span");
+ cursor.className = "cursor";
+ linesBox.lastElementChild.appendChild(cursor);
 
-    await wait(1000);
+ await wait(800);
 
-    launchParticles();
+ launchParticles();
 
-    terminal.style.opacity = "0";
+ terminal.style.opacity = "0";
 
-    await wait(1050);
+ await wait(900);
 
-    terminal.classList.remove("active");
-    terminal.classList.add("hidden");
+ terminal.classList.remove("active");
+ terminal.classList.add("hidden");
 
-    success.classList.add("active");
+ success.classList.add("active");
 
-    await wait(1300);
+ await wait(1100);
 
-    stopParticles();
+ stopParticles();
 }
 
-/* PARTICLES */
-
+/* PARTICLE ANIMATION */
 function launchParticles() {
-    const canvas = document.getElementById("particleCanvas");
-    const ctx = canvas.getContext("2d");
+ const canvas = document.getElementById("particleCanvas");
+ const ctx = canvas.getContext("2d");
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+ const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-    canvas.width = innerWidth * dpr;
-    canvas.height = innerHeight * dpr;
-    ctx.scale(dpr,dpr);
+ canvas.width = window.innerWidth * dpr;
+ canvas.height = window.innerHeight * dpr;
 
-    const w = innerWidth;
-    const h = innerHeight;
+ ctx.scale(dpr, dpr);
 
-    const particles = Array.from({length:65}, () => ({
-        x: w / 2 + (Math.random() - .5) * 90,
-        y: h / 2 + (Math.random() - .5) * 90,
-        vx: (Math.random() - .5) * 5,
-        vy: (Math.random() - .5) * 5,
-        life: 75 + Math.random() * 35,
-        size: .7 + Math.random() * 1.5
-    }));
+ const w = window.innerWidth;
+ const h = window.innerHeight;
 
-    let frame = 0;
+ const particles = Array.from({length: 65}, () => ({
+  x: w / 2 + (Math.random() - .5) * 90,
+  y: h / 2 + (Math.random() - .5) * 90,
+  vx: (Math.random() - .5) * 5,
+  vy: (Math.random() - .5) * 5,
+  life: 75 + Math.random() * 35,
+  size: .7 + Math.random() * 1.5
+ }));
 
-    function draw() {
-        ctx.clearRect(0,0,w,h);
+ let frame = 0;
 
-        particles.forEach(p => {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.life--;
+ function draw() {
+  ctx.clearRect(0, 0, w, h);
 
-            ctx.globalAlpha = Math.max(0,p.life / 100);
-            ctx.fillStyle = "#a4e9ad";
-            ctx.fillRect(p.x,p.y,p.size,p.size);
-        });
+  particles.forEach(p => {
+   p.x += p.vx;
+   p.y += p.vy;
+   p.life--;
 
-        frame++;
+   ctx.globalAlpha = Math.max(0, p.life / 100);
+   ctx.fillStyle = "#ff4050";
+   ctx.fillRect(p.x, p.y, p.size, p.size);
+  });
 
-        if (frame < 100 && particleFrame !== -1) {
-            particleFrame = requestAnimationFrame(draw);
-        } else {
-            ctx.clearRect(0,0,w,h);
-        }
-    }
+  frame++;
 
-    particleFrame = requestAnimationFrame(draw);
+  if (frame < 100) {
+   particleFrame = requestAnimationFrame(draw);
+  } else {
+   ctx.clearRect(0, 0, w, h);
+  }
+ }
+
+ particleFrame = requestAnimationFrame(draw);
 }
 
 function stopParticles() {
-    if (particleFrame) cancelAnimationFrame(particleFrame);
-    particleFrame = 0;
+ if (particleFrame) {
+  cancelAnimationFrame(particleFrame);
+ }
+
+ particleFrame = 0;
 }
 
-/* DATE */
-
-document.getElementById("currentDate").textContent =
-    new Date().toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-    }).toUpperCase();
-
-/* TOUCH FEEDBACK */
-
-document.querySelectorAll(".link-item").forEach(link => {
-    link.addEventListener("touchstart", () => {
-        link.style.background = "rgba(164,233,173,.09)";
-    }, {passive:true});
-
-    link.addEventListener("touchend", () => {
-        link.style.background = "";
-    }, {passive:true});
-});
+/* START */
+startIntro();
 </script>
 
 </body>
